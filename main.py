@@ -18,6 +18,10 @@ Dilute to EDP: 2 ml concentrate + 8 ml perfumer's alcohol (20%). Rest 1 more wee
 Wear: 2 sprays on pulse points; the saffron-amberwood spine blooms warm and sweet. Store cool, dark, upright; use within 12 months. Keep oakmoss low -- it is the IFRA-limited note."""
 
 def main():
+    # Gate (competition.yaml): one UTF-8 text, 1-1000 chars, not only
+    # whitespace. Fail loudly instead of writing an entry the judge refuses.
+    if not 1 <= len(RECIPE) <= 1000 or not RECIPE.strip():
+        raise SystemExit("entry violates the 1-1000 char gate")
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
